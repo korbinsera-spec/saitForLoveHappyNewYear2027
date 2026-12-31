@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Моему любимому</title>
+  <meta name="claude:search" content="Новогодняя открытка-сайт">
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Фон с ёлкой и контейнер для подарков (их создаёт script.js) -->
+  <main id="stage">
+    <img src="img/tree.jpg" alt="Ёлка с огоньками в заснеженном лесу">
+    <div id="gifts"></div>
+  </main>
+
+  <!-- Ярлычок слева: открывает записку от Санты -->
+  <button id="tab" aria-label="Открыть записку">⬅</button>
+
+  <!-- Всплывающее окно: сюда подставляется записка или картинка -->
+  <div id="overlay" hidden>
+    <div class="window">
+      <div id="card"></div>
+      <button id="close">Закрыть</button>
+    </div>
+  </div>
+
+  <!-- Холст для снега, лежит поверх всего -->
+  <canvas id="snow"></canvas>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

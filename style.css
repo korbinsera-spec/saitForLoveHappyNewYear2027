@@ -1,0 +1,243 @@
+/* ---------- Общее ---------- */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #08131f;
+  font-family: 'Marck Script', cursive;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #ffd36b;
+}
+
+/* ---------- Фон (размер и позицию задаёт fitStage в script.js) ---------- */
+#stage {
+  position: fixed;
+  top: 0;
+}
+
+#stage>img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Снег ---------- */
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* клики проходят сквозь снег */
+  z-index: 5;
+}
+
+/* ---------- Ярлычок со стрелкой ---------- */
+#tab {
+  position: fixed;
+  left: 0;
+  top: 66%;
+  /* высота ярлычка на экране */
+  z-index: 3;
+  width: 68px;
+  height: 56px;
+  border-radius: 0 30px 30px 0;
+  background: #fff6dc;
+  box-shadow: 0 0 24px #ffd36b;
+  color: #111;
+  font: 32px sans-serif;
+  animation: pull 1.6s ease-in-out infinite;
+}
+
+@keyframes pull {
+  50% {
+    transform: translateX(7px);
+  }
+}
+
+/* ---------- Подарки ---------- */
+#gifts {
+  position: absolute;
+  bottom: 2%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  transform: translateX(-50%);
+  /* центрируем ряд под ёлкой */
+}
+
+/* Коробка. --size задаёт скрипт, --ribbon это цвет ленты */
+.gift {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 4px;
+  background: linear-gradient(100deg, #d9ad77, #a97b4b);
+  box-shadow: 0 8px 14px #0009;
+  animation: drop .8s cubic-bezier(.3, 1.5, .5, 1) both;
+}
+
+.gift:nth-child(even) {
+  height: calc(var(--size) * .8);
+}
+
+/* каждая вторая ниже */
+.gift:hover {
+  filter: brightness(1.2);
+}
+
+/* Ленты крест-накрест */
+.gift::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--ribbon), var(--ribbon)) 50% / 18% 100% no-repeat,
+    linear-gradient(var(--ribbon), var(--ribbon)) 50% 45% / 100% 16% no-repeat;
+}
+
+/* Бантик из двух петель */
+.gift::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: -22%;
+  height: 24%;
+  background:
+    radial-gradient(ellipse at 100% 70%, transparent 25%, var(--ribbon) 30% 68%, transparent 72%) left / 50% 100% no-repeat,
+    radial-gradient(ellipse at 0 70%, transparent 25%, var(--ribbon) 30% 68%, transparent 72%) right / 50% 100% no-repeat;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-90px) scale(.4);
+  }
+}
+
+/* ---------- Всплывающее окно ---------- */
+#overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #020812cc;
+}
+
+#overlay[hidden] {
+  display: none;
+}
+
+.window {
+  max-width: 90vw;
+  text-align: center;
+}
+
+#card {
+  animation: pop .5s cubic-bezier(.3, 1.4, .5, 1);
+}
+
+#card img {
+  display: block;
+  margin: auto;
+  max-width: 90vw;
+  max-height: 74vh;
+  border-radius: 8px;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(.3) rotate(-8deg);
+  }
+}
+
+/* Записка на старой бумаге */
+.note {
+  width: min(360px, 78vw);
+  padding: 48px 28px;
+  color: #4a2c16;
+  font-size: 32px;
+  line-height: 1.4;
+  white-space: pre-line;
+  /* переносы строк из текста сохраняются */
+  background: radial-gradient(circle, #f8e9c8 50%, #d8b77f);
+  box-shadow: inset 0 0 30px #8a5a2b88;
+  /* неровные края листа */
+  clip-path: polygon(0 3%, 12% 0, 30% 2%, 55% 0, 80% 3%, 100% 1%, 97% 30%, 100% 62%, 98% 100%, 70% 97%, 45% 100%, 18% 98%, 1% 100%, 3% 60%);
+}
+
+#close {
+  margin-top: 16px;
+  padding: 6px 28px;
+  border-radius: 30px;
+  background: #fff6dc;
+  color: #222;
+  font-size: 24px;
+}
+
+/* ---------- Поздравление после всех подарков ---------- */
+#greeting {
+  position: fixed;
+  top: 30%;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  text-align: center;
+  pointer-events: none;
+  color: #fff6dc;
+  font-size: clamp(40px, 9vw, 96px);
+  text-shadow: 0 0 12px #ffd36b, 0 0 32px #ff9d2e;
+  animation: appear 1.5s ease-out both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.5);
+  }
+}
+
+/* ---------- Поздравление после всех подарков ---------- */
+#greeting {
+  position: fixed;
+  top: 12%;
+  left: 130px;
+  right: 0;
+  z-index: 3;
+  text-align: left;
+  pointer-events: none;
+  white-space: pre-line;
+  color: #fff6dc;
+  font-size: clamp(40px, 9vw, 96px);
+  text-shadow: 0 0 12px #ffd36b, 0 0 32px #ff9d2e;
+  animation: appear 1.5s ease-out both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
